@@ -11,7 +11,7 @@ export const api = axios.create({
 });
 
 api.interceptors.request.use((config) => {
-  const token = localStorage.getItem("portfolio_token");
+  const token = sessionStorage.getItem("portfolio_token");
   if (token) config.headers.Authorization = `Bearer ${token}`;
   return config;
 });

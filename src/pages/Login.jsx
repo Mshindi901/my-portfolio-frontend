@@ -9,7 +9,7 @@ export default function Login() {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
-  if (localStorage.getItem("portfolio_token")) return <Navigate to="/dashboard" replace />;
+  if (sessionStorage.getItem("portfolio_token")) return <Navigate to="/dashboard" replace />;
 
   async function handleSubmit(event) {
     event.preventDefault();
@@ -18,7 +18,7 @@ export default function Login() {
     try {
       const { data } = await api.post("/auth/signin", { email, password });
       if (!data.success || !data.data) throw new Error(data.message || "Sign in failed.");
-      localStorage.setItem("portfolio_token", data.data);
+      sessionStorage.setItem("portfolio_token", data.data);
       navigate("/dashboard", { replace: true });
     } catch (requestError) {
       setError(getErrorMessage(requestError));

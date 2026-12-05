@@ -126,7 +126,7 @@ export default function Dashboard() {
       setProfiles(nextProfiles);
     } catch (requestError) {
       if (requestError.response?.status === 401) {
-        localStorage.removeItem("portfolio_token");
+        sessionStorage.removeItem("portfolio_token");
         navigate("/login", { replace: true });
       } else {
         setError(getErrorMessage(requestError));
@@ -147,7 +147,7 @@ export default function Dashboard() {
       .catch((requestError) => {
         if (!active) return;
         if (requestError.response?.status === 401) {
-          localStorage.removeItem("portfolio_token");
+          sessionStorage.removeItem("portfolio_token");
           navigate("/login", { replace: true });
         } else {
           setError(getErrorMessage(requestError));
@@ -229,7 +229,7 @@ export default function Dashboard() {
   }
 
   function signOut() {
-    localStorage.removeItem("portfolio_token");
+    sessionStorage.removeItem("portfolio_token");
     navigate("/login", { replace: true });
   }
 

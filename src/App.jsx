@@ -4,7 +4,7 @@ import Login from "./pages/Login.jsx";
 import Portfolio from "./pages/Portfolio.jsx";
 
 function ProtectedRoute({ children }) {
-  return localStorage.getItem("portfolio_token")
+  return sessionStorage.getItem("portfolio_token")
     ? children
     : <Navigate to="/login" replace />;
 }
