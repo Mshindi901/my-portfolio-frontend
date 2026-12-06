@@ -57,7 +57,7 @@ button { color: inherit; }
 .portfolio-page::after { top: 1150px; left: -260px; background: var(--acid); }
 .site-header {
   height: 88px;
-  max-width: 1440px;
+  max-width: none;
   margin: auto;
   padding: 0 7.3%;
   display: flex;
@@ -79,7 +79,7 @@ button { color: inherit; }
 .portfolio-nav a:hover, .availability:hover { color: #080907; }
 .availability { display: flex; align-items: center; gap: 10px; }
 .availability > span { width: 7px; height: 7px; border-radius: 50%; background: var(--acid); box-shadow: 0 0 12px rgba(183, 255, 60, .72); }
-.hero-section { max-width: 1440px; min-height: 720px; margin: auto; padding: 96px 7.3% 70px; display: grid; grid-template-columns: 1.1fr .9fr; position: relative; }
+.hero-section { max-width: none; min-height: 720px; margin: auto; padding: 96px 7.3% 70px; display: grid; grid-template-columns: 1.1fr .9fr; position: relative; }
 .hero-copy { z-index: 1; padding-top: 37px; }
 .eyebrow { display: flex; align-items: center; gap: 11px; color: #65675f; font: 11px var(--mono); letter-spacing: .13em; }
 .eyebrow-line { display: inline-block; width: 25px; height: 1px; background: var(--blue-bright); }
@@ -150,10 +150,10 @@ button { color: inherit; }
 .hero-scroll { position: absolute; bottom: 0; left: 7.3%; height: 51px; width: 1px; background: #373a40; }
 .hero-scroll span { display: block; width: 1px; height: 24px; background: var(--acid); animation: scroll-pulse 1.7s ease-in-out infinite; }
 
-.section-wrap { max-width: 1440px; margin: auto; padding-left: 7.3%; padding-right: 7.3%; }
+.section-wrap { max-width: none; margin: auto; padding-left: 7.3%; padding-right: 7.3%; }
 .work-section {
-  width: min(calc(100% - 48px), 1440px);
-  max-width: 1440px;
+  width: 100%;
+  max-width: none;
   padding: 118px 7.3% 135px;
   color: #f2f1ea;
   border: 1px solid rgba(8, 9, 7, .12);
