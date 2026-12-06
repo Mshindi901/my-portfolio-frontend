@@ -205,11 +205,11 @@ button { color: inherit; }
     0 28px 75px rgba(0, 0, 0, .48),
     inset 0 1px rgba(255, 255, 255, .42);
 }
-.project-card-top { display: flex; justify-content: space-between; align-items: center; padding: 22px 24px 0; color: #c1c2ba; font: 11px var(--mono); }
+.project-card-top { display: flex; justify-content: space-between; align-items: center; padding: 16px 24px 0; color: #c1c2ba; font: 11px var(--mono); }
 .project-card-top a { display: grid; place-items: center; width: 33px; height: 33px; border: 1px solid rgba(242, 241, 234, .22); border-radius: 50%; background: rgba(242, 241, 234, .08); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); transition: .2s; }
 .project-card-top a:hover { background: var(--acid); border-color: var(--acid); color: var(--ink); }
 .project-card-top svg, .text-link svg, .contact-link svg { width: 17px; height: 17px; }
-.project-art { height: 230px; position: relative; overflow: hidden; margin: 16px 24px 0; border: 1px solid rgba(242, 241, 234, .09); border-radius: 14px; background: radial-gradient(ellipse at 50% 45%, rgba(183, 255, 60, .28) 0, rgba(36, 47, 25, .72) 36%, rgba(17, 19, 23, .76) 74%); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); display: grid; place-items: center; }
+.project-art { height: 170px; position: relative; overflow: hidden; margin: 12px 24px 0; border: 1px solid rgba(242, 241, 234, .09); border-radius: 14px; background: radial-gradient(ellipse at 50% 45%, rgba(183, 255, 60, .28) 0, rgba(36, 47, 25, .72) 36%, rgba(17, 19, 23, .76) 74%); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); display: grid; place-items: center; }
 .project-card-1 .project-art { background: radial-gradient(ellipse at 50% 45%, rgba(115, 67, 96, .72) 0, rgba(40, 32, 43, .72) 35%, rgba(17, 19, 23, .76) 74%); }
 .project-card-2 .project-art { background: radial-gradient(ellipse at 50% 45%, rgba(54, 125, 117, .72) 0, rgba(25, 42, 43, .72) 36%, rgba(17, 19, 23, .76) 74%); }
 .art-orbit { position: absolute; width: 170px; height: 170px; border: 1px solid rgba(183, 255, 60, .34); border-radius: 50%; transform: scaleX(1.6) rotate(-35deg); }
@@ -218,11 +218,11 @@ button { color: inherit; }
 .art-spark { position: absolute; color: var(--acid); font-size: 24px; }
 .spark-one { top: 48px; left: 24%; }
 .spark-two { bottom: 47px; right: 25%; font-size: 17px; }
-.project-card-content { padding: 21px 24px 25px; }
+.project-card-content { padding: 16px 24px 18px; }
 .project-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .project-heading h3 { margin: 0; color: #f2f1ea; font: 600 21px var(--display); letter-spacing: -.04em; }
 .text-link { flex-shrink: 0; display: flex; align-items: center; gap: 7px; color: var(--acid); font-size: 13px; }
-.project-card-content > p { min-height: 44px; margin: 11px 0 18px; color: #b9bbb1; font-size: 15px; line-height: 1.7; }
+.project-card-content > p { min-height: 0; margin: 8px 0 12px; color: #b9bbb1; font-size: 15px; line-height: 1.6; }
 .tag-row { display: flex; gap: 7px; flex-wrap: wrap; }
 .tag { border: 1px solid rgba(242, 241, 234, .16); border-radius: 999px; padding: 6px 10px; color: #d1d2ca; background: rgba(242, 241, 234, .08); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); font: 10px var(--mono); }
 .empty-state { min-height: 140px; border: 1px solid rgba(8, 9, 7, .12); border-radius: 18px; background: rgba(255, 255, 255, .48); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 9px; color: #65675f; font-size: 16px; text-align: center; }
@@ -464,7 +464,7 @@ button { color: inherit; }
   .section-aside br { display: none; }
   .section-aside { margin: 0; font-size: 14px; }
   .project-grid { grid-template-columns: 1fr; gap: 16px; }
-  .project-art { height: 205px; }
+  .project-art { height: 170px; }
   .about-inner { padding-top: 74px; padding-bottom: 75px; }
   .about-copy { margin: 27px 0 0; }
   .about-copy h2 { font-size: clamp(43px, 10.5vw, 62px); }
