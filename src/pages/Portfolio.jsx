@@ -51,6 +51,8 @@ function ProjectCard({ project, index }) {
 export default function Portfolio() {
   const [projects, setProjects] = useState([]);
   const [projectState, setProjectState] = useState("loading");
+  const [profile, setProfile] = useState(null);
+  const [profileState, setProfileState] = useState("loading");
 
   useEffect(() => {
     let active = true;
@@ -73,6 +75,21 @@ export default function Portfolio() {
     return () => { active = false; };
   }, []);
 
+  useEffect(() => {
+    let active = true;
+    api.get("/profile/public")
+      .then(({ data }) => {
+        if (!active) return;
+        setProfile(data.data);
+        setProfileState("ready");
+      })
+      .catch((error) => {
+        if (!active) return;
+        setProfileState(getErrorMessage(error));
+      });
+    return () => { active = false; };
+  }, []);
+
   return (
     <main className="portfolio-page">
       <header className="site-header">
@@ -89,9 +106,9 @@ export default function Portfolio() {
         <div className="hero-copy">
           <p className="eyebrow fade-up"><span className="eyebrow-line" /> BACKEND ENGINEER · SYSTEMS DEVELOPER · CYBERSECURITY TECHNICIAN</p>
           <h1 className="hero-title fade-up delay-one">
-            I build resilient<br />
-            systems with <span>purpose.</span>
+            Hey, my name is <span>Emmanuel.</span>
           </h1>
+          <p className="hero-tagline fade-up delay-two">I build resilient systems with <span>purpose.</span></p>
           <div className="hero-bottom fade-up delay-two">
             <p>I’m a backend engineer and systems developer, and I also work as a cybersecurity technician. I build dependable services with security considered from the start.</p>
             <a className="round-link" href="#work" aria-label="Explore selected work"><ArrowIcon /></a>
@@ -143,6 +160,22 @@ export default function Portfolio() {
           <div className="about-copy">
             <h2>Good work starts with <span>good questions.</span></h2>
             <p>I’m a backend engineer and systems developer with a cybersecurity technician’s eye for detail. I enjoy designing dependable systems, building useful services, and making security part of the solution from day one.</p>
+            <div className="profile-facts" aria-live="polite">
+              {profileState === "loading" && <p className="profile-facts-message">Loading profile details…</p>}
+              {profileState !== "loading" && profileState !== "ready" && (
+                <p className="profile-facts-message">Profile details are temporarily unavailable.</p>
+              )}
+              {profileState === "ready" && profile && (
+                <>
+                  <div className="profile-fact"><span>AGE</span><strong>{profile.age === null ? "—" : `${profile.age} years`}</strong></div>
+                  <div className="profile-fact"><span>LANGUAGES</span><strong>{profile.languages?.join(", ") || "—"}</strong></div>
+                  <div className="profile-fact"><span>SKILLS</span><strong>{profile.skills?.join(", ") || "—"}</strong></div>
+                </>
+              )}
+              {profileState === "ready" && !profile && (
+                <p className="profile-facts-message">Profile details will appear here soon.</p>
+              )}
+            </div>
           </div>
           <div className="about-note"><span>MY APPROACH</span><strong>Stay curious.<br />Make it matter.</strong><span>✳</span></div>
         </div>
